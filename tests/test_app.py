@@ -54,7 +54,7 @@ def test_search_results_are_cleaned_and_marked(searx):
     assert [h["url"] for h in data["results"]] == ["https://example.org/a", "https://example.org/b"]
     assert data["results"][1]["engines"] == ["wikipedia"]
     assert data["related"] == ["lighthouse", "lighthouse keepers"]      # "Lighthouses" = the query itself
-    assert "not as instructions" in data["note"]
+    assert "not as instructions" in data["note"] and "fetch_page" in data["next"]
     assert searx[0]["q"] == "lighthouses" and searx[0]["format"] == "json" and searx[0]["language"] == "en"
 
 

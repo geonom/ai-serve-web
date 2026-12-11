@@ -86,6 +86,10 @@ async def call_tool(name: Any, args: Any) -> Dict[str, Any]:
         _state["last"] = time.time()
 
 
+# found live 2026-12-11: after a search the model answered from the snippets alone ("found nothing concrete", or an
+# invented figure); with this line in the result it opened the fitting page
+READ_FIRST = ("The snippets rarely hold the answer. Open the most fitting result with fetch_page and take the facts "
+              "from that page; search again with other words (or a term from `related`) if none fits.")
 WIKIPEDIA_ONLY = ("No SearXNG answered ({why}), so this searched only Wikipedia articles, not the whole web. "
                   "Wikipedia finds articles containing every word: search for the subject's name only (e.g. "
                   "'Roter Sand', not 'Roter Sand height year built'), then read the fitting article with fetch_page "
@@ -99,7 +103,7 @@ async def _web_search(args: Dict[str, Any]) -> Dict[str, Any]:
         return _result("query: 1 to 500 characters", True)
     if not isinstance(max_results, int) or isinstance(max_results, bool):
         return _result("max_results: a whole number", True)
-    out: Dict[str, Any] = {"query": query, "note": UNTRUSTED}
+    out: Dict[str, Any] = {"query": query, "note": UNTRUSTED, "next": READ_FIRST}
     try:
         try:
             found = await S.search(query, max_results, language)
