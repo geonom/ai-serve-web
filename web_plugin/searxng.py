@@ -12,7 +12,7 @@ from typing import List, Optional
 
 import httpx
 
-from search_plugin import url_policy as P
+from web_plugin import url_policy as P
 
 TIMEOUT_S = 20.0
 MAX_RESULTS = 20

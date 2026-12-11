@@ -4,7 +4,7 @@ are accepted. Wikipedia is faked."""
 import httpx
 import pytest
 
-from search_plugin import wikipedia as W
+from web_plugin import wikipedia as W
 
 
 def fake(answer, status=200, seen=None):
@@ -33,7 +33,7 @@ async def test_results_become_article_links_with_plain_snippets():
     req = seen[0]
     assert req.url.host == "de.wikipedia.org" and req.url.params["srsearch"] == "Leuchtturm"
     assert req.url.params["srlimit"] == "8" and req.url.params["format"] == "json"
-    assert "ai-serve-search" in req.headers["user-agent"]
+    assert "ai-serve-web" in req.headers["user-agent"]
 
 
 async def test_titles_with_special_characters_are_quoted():

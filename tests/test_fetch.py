@@ -1,11 +1,11 @@
-"""fetch_page's I/O (search_plugin/fetch.py) with faked DNS and a faked web: the URL rules apply to every hop, the
+"""fetch_page's I/O (web_plugin/fetch.py) with faked DNS and a faked web: the URL rules apply to every hop, the
 address really connected to is checked, sizes and types are limited, and no proxy from the environment is used."""
 import httpx
 import pytest
 
-from search_plugin import fetch as F
-from search_plugin import textify as T
-from search_plugin import url_policy as P
+from web_plugin import fetch as F
+from web_plugin import textify as T
+from web_plugin import url_policy as P
 
 PUBLIC = "93.184.215.14"
 

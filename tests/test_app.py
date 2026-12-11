@@ -6,9 +6,9 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from search_plugin import app as A
-from search_plugin import fetch as F
-from search_plugin import searxng as S
+from web_plugin import app as A
+from web_plugin import fetch as F
+from web_plugin import searxng as S
 
 client = TestClient(A.app, client=("127.0.0.1", 50000))
 
@@ -21,10 +21,10 @@ def rpc(method, params=None, rid=1):
 
 def test_initialize_and_list():
     init = rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}})
-    assert init["result"]["serverInfo"]["name"] == "ai-serve-search"
+    assert init["result"]["serverInfo"]["name"] == "ai-serve-web"
     assert client.post("/mcp", json={"jsonrpc": "2.0", "method": "notifications/initialized"}).status_code == 202
     tools = {t["name"]: t for t in rpc("tools/list")["result"]["tools"]}
-    assert set(tools) == {"web_search", "fetch_page"}
+    assert set(tools) == {"web_search", "fetch_page", "fetch_file"}
     assert all(t["risk"] == "external" for t in tools.values())
 
 

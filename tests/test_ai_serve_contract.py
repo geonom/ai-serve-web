@@ -37,7 +37,7 @@ def _load(name, rel):
 
 
 def _client():
-    from search_plugin import app as A
+    from web_plugin import app as A
     return TestClient(A.app, client=("127.0.0.1", 50000))
 
 
@@ -61,7 +61,7 @@ def test_tools_list_is_read_completely():
 
 def test_tool_hub_passes_answers_on(monkeypatch):
     R = _load("ai_serve_tool_rules", "backend/plugins/tool_rules.py")
-    from search_plugin import app as A, fetch as F
+    from web_plugin import app as A, fetch as F
 
     async def fake_fetch(url, max_chars=20000):
         return F.Page(url=url, title="T", text="body", content_type="text/html", truncated=False)

@@ -1,9 +1,9 @@
-"""Which addresses fetch_page may reach (search_plugin/url_policy.py, pure) -- written before the rules. A model is
+"""Which addresses fetch_page may reach (web_plugin/url_policy.py, pure) -- written before the rules. A model is
 told which page to fetch by whatever it reads (a search result, a mail, a document), so a URL is never trusted:
 nothing on this machine or in the home network, only http(s) on the usual ports, every redirect checked again."""
 import pytest
 
-from search_plugin import url_policy as P
+from web_plugin import url_policy as P
 
 
 @pytest.mark.parametrize("url", [

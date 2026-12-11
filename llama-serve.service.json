@@ -1,12 +1,18 @@
 {
-  "id": "search",
-  "name": "Web search",
-  "description": "Web search and reading web pages as agent tools (Wikipedia without setup, the whole web through your own SearXNG; never pages on this machine or in the home network).",
-  "command": ["./run.sh"],
-  "env": {"PORT": "{port}"},
+  "id": "web",
+  "name": "Web",
+  "description": "Search the web, read pages and download images and PDFs, as agent tools (Wikipedia without setup, the whole web through your own SearXNG; never this machine or the home network).",
+  "command": [
+    "./run.sh"
+  ],
+  "env": {
+    "PORT": "{port}"
+  },
   "port": 8099,
   "bind": "127.0.0.1",
-  "match": ["search_plugin.app"],
+  "match": [
+    "web_plugin.app"
+  ],
   "health_path": "/health",
   "status_path": "/plugin/status",
   "category": "tools",
@@ -15,6 +21,11 @@
   "maturity": "alpha",
   "ui": false,
   "provides": {
-    "tools": {"mcp": "/mcp", "status": "/plugin/status", "gpu": "none"}
+    "tools": {
+      "mcp": "/mcp",
+      "status": "/plugin/status",
+      "gpu": "none",
+      "files": "/files"
+    }
   }
 }

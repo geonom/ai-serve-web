@@ -1,6 +1,6 @@
-# ai-serve-search
+# ai-serve-web
 
-Web search and reading web pages as **agent tools** for [ai-serve](https://github.com/geonom/ai-serve): an MCP server
+Searching the web, reading web pages and downloading pictures and PDFs as **agent tools** for [ai-serve](https://github.com/geonom/ai-serve): an MCP server
 (capability `tools`) that ai-serve's tool hub lists, so the assistant and other agents can call it through the
 gateway once you switch the tools on. AGPL-3.0, alpha.
 
@@ -8,15 +8,16 @@ gateway once you switch the tools on. AGPL-3.0, alpha.
 |---|---|---|
 | `web_search` | asks your [SearXNG](https://docs.searxng.org/), or without one Wikipedia, and returns titles, URLs and snippets | `external` -- the query goes to the search engines SearXNG asks, or to Wikipedia |
 | `fetch_page` | opens one public web page and returns its title and readable text (main content, without menus) | `external` -- it opens a page on the internet |
+| `fetch_file` | downloads one picture (JPEG, PNG, GIF, WebP) or PDF, at most 20 MB; the caller gets the file itself (the assistant keeps it in your project, with its source address) | `external` -- it opens an address on the internet |
 
-Both are `external`, so ai-serve switches them on as "asks first": each call waits for your yes in the dashboard
+All three are `external`, so ai-serve switches them on as "asks first": each call waits for your yes in the dashboard
 (*Access & API → Tools for agents*) until you set them to run on their own.
 
 ## Install
 
 ```bash
 # in your ai-serve folder
-./ai-serve plugin add https://github.com/geonom/ai-serve-search
+./ai-serve plugin add https://github.com/geonom/ai-serve-web
 ./ai-serve restart
 ```
 
@@ -49,15 +50,20 @@ used as it is, never started from here.
 
 ## What it never does
 
-`fetch_page` opens only `http`/`https` on ports 80, 443, 8080 and 8443, never this machine or the home network: a
+`fetch_page` and `fetch_file` open only `http`/`https` on ports 80, 443, 8080 and 8443, never this machine or the home network: a
 name must resolve to public addresses only (all of them), the address it actually connected to is checked again, and
 every redirect (at most 5) goes through the same rules. No credentials in URLs, no proxy from the environment, at most
-3 MB read and 20 s per page. Rules and threat model: `search_plugin/url_policy.py`. The text it returns is marked as
+3 MB read and 20 s per page. `fetch_file` takes a file only when its first bytes say picture or PDF (whatever the
+server claims; no SVG, no archives or programs), whole or not at all, and keeps it an hour in memory for ai-serve
+to hand on (`GET /files/<id>`, ai-serve's `/v1/tools/files/...`) -- a tool's answer never carries the bytes. Rules and threat model: `web_plugin/url_policy.py`. The text it returns is marked as
 someone else's content, for the model to read as information, not as instructions. Only ai-serve on this machine may
 call the plugin.
 
 ## State
 
 Tested: the rules and the MCP server against faked DNS, web, Wikipedia and SearXNG (`pytest`), the answers against
-ai-serve's own contract rules, `fetch_page` live on a few real pages, and `web_search` live with Wikipedia (also
-through ai-serve's tool hub, by its assistant). `web_search` has not run against a real SearXNG yet.
+ai-serve's own contract rules, `fetch_page` live on a few real pages, `web_search` live with Wikipedia and with
+SearXNG ([ai-serve-searxng](https://github.com/geonom/ai-serve-searxng)), and `fetch_file` live: a picture from
+Unsplash and a PDF, through ai-serve's tool hub and its assistant (which kept them in the project, described the
+picture and read the PDF). Web pages, addresses in the home network and Wikimedia's non-standard thumbnail sizes were
+refused as they should be.

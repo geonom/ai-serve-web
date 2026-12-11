@@ -15,14 +15,14 @@ from urllib.parse import quote
 
 import httpx
 
-from search_plugin.searxng import MAX_RESULTS, Found, Hit, SearchError
+from web_plugin.searxng import MAX_RESULTS, Found, Hit, SearchError
 
 TIMEOUT_S = 15.0
 MAX_SHORTER = 4
 RELATED_FROM = 3       # categories of the first hits only: one request
 MAX_RELATED = 15
 MAX_CATEGORIES = 10     # room left for the sections and redirect names
-USER_AGENT = "ai-serve-search/0.1 (https://github.com/geonom/ai-serve-search; searches when an agent asks)"
+USER_AGENT = "ai-serve-web/0.1 (https://github.com/geonom/ai-serve-web; searches when an agent asks)"
 _CODE = re.compile(r"[a-z]{2,3}(-[a-z]{2,8})?")
 _REGION = re.compile(r"([a-z]{2,3})-[a-z]{2}")
 _TAG = re.compile(r"<[^>]*>")

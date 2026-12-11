@@ -5,7 +5,7 @@ started from here."""
 import httpx
 import pytest
 
-from search_plugin import searxng as S
+from web_plugin import searxng as S
 
 
 @pytest.fixture(autouse=True)
